@@ -153,10 +153,10 @@ export const privateCloudRequest = createServerFn({ method: "POST" })
 
     if (data.path === "/api/v1/discounts/check" && data.method === "POST") {
       const code = z.string().trim().min(1).max(50).parse(body(data.body)["code"]).toUpperCase();
-      const admin = await privileged();
-      const promo = one(await admin.from("promo_codes").select("code,percent,expires_at,active").eq("code", code).maybeSingle());
-      if (!promo["active"] || (promo["expires_at"] && Date.parse(promo["expires_at"]) <= Date.now())) throw new Error("This code is invalid or expired.");
-      return { code: promo["code"], percent: Number(promo["percent"]) };
+      const { data: rows, error } = await (db as any).rpc("check_promo_code", { _code: code });
+      const promo = Array.isArray(rows) ? rows[0] : null;
+      if (error || !promo) throw new Error("This code is invalid or expired.");
+      return { code: String(promo.code), percent: Number(promo.percent) };
     }
     if (data.path === "/api/v1/favorites" && data.method === "GET") {
       return (unwrap(await db.from("favorites").select("listing_id").eq("user_id", userId).order("created_at", { ascending: false }).limit(1000)) ?? []).map((row: AnyRecord) => row["listing_id"]);
