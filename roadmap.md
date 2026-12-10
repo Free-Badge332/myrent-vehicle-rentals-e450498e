@@ -1,0 +1,21 @@
+# MyRent clone and BUS requirements
+
+- [x] Inspect both supplied repositories safely and import the original application and separate backend source.
+- [x] Preserve original media, framework versions, and supplied public connection values in .env and backend/.env.
+- [x] Retain the existing hosted backend rather than replacing the user's database.
+- [ ] BUS-06: live SMS/email receipts require an owned email domain and SMS provider credentials.
+- [ ] BUS-07: verify trip-completion prompt with a real completed booking; source includes completed-trip review UI but not a verified automatic outbound prompt.
+- [x] BUS-08: preserve cancellation policy in checkout and required agreement acknowledgment.
+- [ ] BUS-09: extend original English/Amharic public-page localization and verify.
+- [x] BUS-10: preserve private notification history, pagination, unread filtering and read actions.
+- [ ] BUS-11: source has verified-owner instant booking option, but active backend schema and server enforcement need connected database management.
+- [ ] BUS-12: source has hourly checkout and tested pricing, but active backend hourly persistence needs connected database management.
+- [ ] BUS-13: approved insurer, premiums, exclusions, and coverage purchase integration are required.
+- [ ] BUS-14: source has checkout code entry and server validation, but active backend promo table and endpoints need connected database management.
+- [x] BUS-15: preserve renter verification badges and profile status.
+- [x] BUS-16: preserve search alternatives and clear-filter states.
+- [x] BUS-17: preserve guest-to-account favorites synchronization and tests.
+- [x] BUS-18: preserve help center and contextual booking/listing help links.
+- [ ] Verify authenticated create/read/update/delete and provider callbacks; requires a real authorized account and provider configuration.
+- [ ] Verify existing database compatibility; user must connect through Settings → General → External Supabase.
+- [ ] Check desktop/mobile pages, routes and tests.

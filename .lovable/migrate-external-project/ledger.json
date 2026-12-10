@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  },
+  {
+    "capability": "schema",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  },
+  {
+    "capability": "records",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  },
+  {
+    "capability": "auth identities",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "migrate",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  },
+  {
+    "capability": "authorization",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  },
+  {
+    "capability": "external providers",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  },
+  {
+    "capability": "callbacks",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  },
+  {
+    "capability": "webhooks",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  },
+  {
+    "capability": "schedules",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  },
+  {
+    "capability": "secrets",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  },
+  {
+    "capability": "cutover",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  },
+  {
+    "capability": "verification",
+    "source": "Both supplied GitHub repositories",
+    "outcome": "preserve",
+    "status": "pending",
+    "next_action": "Inspect source and verify compatibility; existing external project connection requested by user."
+  }
+]

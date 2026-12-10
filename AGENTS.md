@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported application
+- Preserve the TanStack Start bootstrap and pinned framework versions when importing source, because the preview and published runtime depend on them.
+- Keep the supplied Nest backend source separate under backend and default application requests to its existing hosted API, because it cannot run inside the app's Worker runtime.
+- Keep the imported Cloud adapter opt-in until database management is connected and its schema and privileged actions are verified, because the supplied publishable key cannot authorize administrative operations.
+- Store downloaded media through asset pointers, because binary source imports must remain portable and lightweight.
+
+- Serve bundled public help articles only when the help table is absent, because contextual help must stay available without disguising other database errors.
