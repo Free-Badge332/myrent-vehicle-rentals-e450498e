@@ -353,12 +353,33 @@ export class ApiClient {
     return this.get<any[]>("/api/v1/listings/owner");
   }
 
+  /** The hosted backend rejects the newer rental options, so they are saved straight to the listing row. */
+  private splitRentalOptions(data: any) {
+    const { hourly_rate, instant_booking, cancellation_policy, ...rest } = data ?? {};
+    const extra = Object.fromEntries(
+      Object.entries({ hourly_rate, instant_booking, cancellation_policy }).filter(([, v]) => v !== undefined),
+    );
+    return { rest, extra };
+  }
+
+  private async saveRentalOptions(id: string | undefined, extra: Record<string, unknown>) {
+    if (!id || !Object.keys(extra).length) return;
+    const { error } = await (supabase as any).from("listings").update(extra).eq("id", id);
+    if (error) throw new Error(error.message);
+  }
+
   async createListing(data: any): Promise<any> {
-    return this.post<any>("/api/v1/listings", data);
+    const { rest, extra } = this.splitRentalOptions(data);
+    const created = await this.post<any>("/api/v1/listings", rest);
+    await this.saveRentalOptions(created?.id ?? created?.data?.id, extra);
+    return created;
   }
 
   async updateListing(id: string, data: any): Promise<any> {
-    return this.patch<any>(`/api/v1/listings/${id}`, data);
+    const { rest, extra } = this.splitRentalOptions(data);
+    const updated = await this.patch<any>(`/api/v1/listings/${id}`, rest);
+    await this.saveRentalOptions(id, extra);
+    return updated;
   }
 
   async deleteListing(id: string): Promise<{ success: boolean; message?: string }> {
